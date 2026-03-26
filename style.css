@@ -1,0 +1,535 @@
+/* === 1. RESET & BOX-SIZING === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* === 2. CSS CUSTOM PROPERTIES — WARM MODERN THEME === */
+:root {
+  /* New color palette — warm, earthy, modern */
+  --clr-primary:  #2D3E2B;    /* Deep olive green — calm & grounded */
+  --clr-primary-light: #4A6741;
+  --clr-accent:   #E07A5F;     /* Terracotta — warm, inviting */
+  --clr-accent-light: #F4A261;
+  --clr-text:     #2C2C2C;     /* Soft black */
+  --clr-muted:    #6B6E6A;     /* Warm gray */
+  --clr-bg:       #FEF9EF;     /* Cream — soft, easy on eyes */
+  --clr-white:    #FFFFFF;
+  --clr-border:   #E8E0D0;     /* Warm beige */
+  --clr-success:  #81B29A;     /* Sage green for success states */
+  --radius:       16px;        /* Softer, larger radius */
+  --radius-sm:    8px;
+  --shadow:       0 4px 20px rgba(0,0,0,0.05);
+  --shadow-hover: 0 12px 28px rgba(0,0,0,0.1);
+  --max-width:    1200px;
+  --transition:   all 0.25s ease;
+}
+
+/* === 3. BASE TYPOGRAPHY — MODERN SERIF + SANS COMBO === */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--clr-text);
+  background: var(--clr-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Heading font — elegant serif for personality */
+h1, h2, h3, .logo {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h1 { 
+  font-size: clamp(2.5rem, 6vw, 4rem); 
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+h2 { 
+  font-size: 2.2rem; 
+  margin-bottom: 1.25rem;
+  position: relative;
+  display: inline-block;
+}
+
+/* Decorative underline for h2 */
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: var(--clr-accent);
+  border-radius: 3px;
+}
+
+h3 { 
+  font-size: 1.35rem; 
+  font-weight: 600;
+}
+
+a { 
+  color: var(--clr-primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--clr-accent);
+}
+
+img { 
+  max-width: 100%; 
+  height: auto; 
+  display: block;
+}
+
+/* === 4. LAYOUT CONTAINER === */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+}
+
+/* === 5. SKIP LINK (accessibility) === */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: var(--clr-primary);
+  color: white;
+  padding: 0.75rem 1.25rem;
+  z-index: 9999;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+.skip-link:focus { top: 0; }
+
+/* === 6. HEADER + NAVIGATION — Minimal & Airy === */
+header {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--clr-border);
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--clr-primary);
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-primary-light) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+nav ul { 
+  list-style: none; 
+  display: flex; 
+  gap: 2rem; 
+  align-items: center;
+}
+
+nav a {
+  color: var(--clr-text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+/* Elegant underline animation */
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--clr-accent);
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--clr-accent);
+}
+
+/* === 7. HERO SECTION — Bold & Inviting === */
+.hero {
+  background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-primary-light) 100%);
+  color: white;
+  padding: 5rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative pattern overlay */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle at 25% 40%, rgba(255,255,255,0.08) 2%, transparent 2.5%);
+  background-size: 35px 35px;
+  pointer-events: none;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero .accent { 
+  color: var(--clr-accent-light);
+  position: relative;
+  display: inline-block;
+}
+
+.hero .tagline {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin: 0.75rem 0 0.5rem;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  opacity: 0.85;
+  font-size: 1.1rem;
+}
+
+.hero-btns { 
+  display: flex; 
+  gap: 1rem; 
+  justify-content: center; 
+  flex-wrap: wrap;
+}
+
+/* === 8. BUTTONS — Modern & Playful === */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  background: var(--clr-accent);
+  color: white;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.btn:hover { 
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(224, 122, 95, 0.3);
+  background: var(--clr-accent-light);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.7);
+  color: white;
+  box-shadow: none;
+}
+
+.btn-outline:hover { 
+  border-color: white;
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+}
+
+/* === 9. PROJECT CARDS — Modern Grid with Personality === */
+.projects-section { 
+  padding: 5rem 0; 
+  background: var(--clr-bg);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+.card {
+  background: var(--clr-white);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  border: none;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative top border */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent-light));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.card:hover::before {
+  transform: scaleX(1);
+}
+
+.card:hover { 
+  transform: translateY(-6px); 
+  box-shadow: var(--shadow-hover);
+}
+
+.card-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, #FEF5E8, #FEF0E0);
+  color: var(--clr-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 30px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  width: fit-content;
+}
+
+.card h3 { 
+  font-size: 1.25rem; 
+  color: var(--clr-primary);
+  margin: 0.25rem 0;
+}
+
+.card p { 
+  font-size: 0.9rem; 
+  color: var(--clr-muted); 
+  flex: 1;
+  line-height: 1.5;
+}
+
+.card-link { 
+  margin-top: auto; 
+  font-weight: 600; 
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--clr-accent);
+}
+
+.card-link:hover {
+  gap: 10px;
+}
+
+/* === 10. ABOUT PAGE — Clean & Personal === */
+.about-section { 
+  padding: 5rem 0; 
+}
+
+.profile-img { 
+  width: 180px; 
+  height: 180px; 
+  border-radius: 50%; 
+  object-fit: cover; 
+  margin-bottom: 1.5rem;
+  border: 4px solid var(--clr-white);
+  box-shadow: var(--shadow-hover);
+}
+
+.skills-list { 
+  list-style: none; 
+  padding: 0.5rem 0; 
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.skills-list li { 
+  padding: 0.5rem 1.25rem;
+  background: var(--clr-white);
+  border-radius: 40px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--clr-primary);
+  border: 1px solid var(--clr-border);
+  transition: var(--transition);
+}
+
+.skills-list li:hover {
+  background: var(--clr-accent);
+  color: white;
+  border-color: var(--clr-accent);
+  transform: translateY(-2px);
+}
+
+/* Table styling — Modern & Clean */
+table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  margin-top: 1.5rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+table th { 
+  background: var(--clr-primary);
+  color: white; 
+  padding: 14px 18px; 
+  text-align: left;
+  font-weight: 600;
+}
+
+table td { 
+  padding: 12px 18px; 
+  border-bottom: 1px solid var(--clr-border); 
+  font-size: 0.9rem;
+  background: var(--clr-white);
+}
+
+table tr:last-child td {
+  border-bottom: none;
+}
+
+table tr:hover td {
+  background: #FEF5E8;
+}
+
+/* === 11. CONTACT FORM — Soft & Welcoming === */
+.contact-section { 
+  padding: 5rem 0; 
+  background: linear-gradient(180deg, var(--clr-bg) 0%, #FDF7EC 100%);
+}
+
+.contact-form { 
+  max-width: 680px; 
+  margin: 0 auto; 
+  background: var(--clr-white); 
+  padding: 2.5rem; 
+  border-radius: var(--radius); 
+  border: 1px solid var(--clr-border);
+  box-shadow: var(--shadow);
+}
+
+.form-group { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 8px; 
+  margin-bottom: 1.5rem;
+}
+
+label { 
+  font-size: 0.875rem; 
+  font-weight: 600; 
+  color: var(--clr-text);
+  font-family: 'Inter', sans-serif;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: var(--transition);
+  background: var(--clr-white);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.15);
+}
+
+/* Submit button variant */
+.btn-submit {
+  background: var(--clr-primary);
+  width: 100%;
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  font-size: 1rem;
+}
+
+.btn-submit:hover {
+  background: var(--clr-primary-light);
+  box-shadow: 0 6px 16px rgba(45, 62, 43, 0.2);
+}
+
+/* === 12. FOOTER — Warm & Simple === */
+footer {
+  background: var(--clr-primary);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.875rem;
+  margin-top: 4rem;
+}
+
+/* === 13. ADDITIONAL UTILITIES === */
+.text-center { text-align: center; }
+.mt-2 { margin-top: 1rem; }
+.mb-2 { margin-bottom: 1rem; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  header .container {
+    flex-direction: column;
+  }
+  
+  nav ul {
+    gap: 1.25rem;
+  }
+  
+  .contact-form {
+    padding: 1.75rem;
+  }
+  
+  h2::after {
+    width: 40px;
+  }
+}
